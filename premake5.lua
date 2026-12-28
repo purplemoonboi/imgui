@@ -1,6 +1,7 @@
 project "ImGui"
     kind "StaticLib"
     language "C++"
+    conformancemode "On" 
 
         targetdir ("bin/" .. outputdir .. "/%{prj.name}")
         objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
@@ -17,13 +18,25 @@ project "ImGui"
             "imstb_textedit.h",
             "imstb_truetype.h",
             "imgui_demo.cpp",
-	    "imgui_tables.cpp"
+	        "imgui_tables.cpp"
         }
 
-        filter "system:windows"
+    filter "system:windows"
         systemversion "latest"
         cppdialect "C++17"
         staticruntime "On"
+
+    filter "configurations:Debug"
+		runtime "Debug"
+		symbols "on"
+
+    filter "configurations:Graphics"
+		runtime "Debug"
+		symbols "on"
+
+	filter "configurations:Release"
+		runtime "Release"
+		optimize "on"
 
     filter {"system:windows", "configurations:Release"}
         buildoptions "/MT"
